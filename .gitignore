@@ -1,0 +1,15 @@
+**/bin/
+**/obj/
+.vs/
+.vscode/
+*.user
+*.suo
+*.db3
+*.db
+*.db-shm
+*.db-wal
+.env
+appsettings.Local.json
+*.pfx
+*.keystore
+artifacts/

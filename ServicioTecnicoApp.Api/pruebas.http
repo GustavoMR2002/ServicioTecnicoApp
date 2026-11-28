@@ -1,0 +1,26 @@
+@base = http://localhost:5199
+@token = PEGA_TOKEN_DE_PRUEBA_SOLO_LOCALMENTE
+
+### Salud
+GET {{base}}/api/salud
+
+### Sin token: 401
+GET {{base}}/api/ordenes
+
+### Login: introduce tu clave en esta petición local, no hagas commit de ella
+POST {{base}}/api/auth/login
+Content-Type: application/json
+
+{"usuario":"admin","clave":"TU_CLAVE_LOCAL"}
+
+### Lista autenticada
+GET {{base}}/api/ordenes
+Authorization: Bearer {{token}}
+
+### Solo administrador; con técnico debe dar 403
+GET {{base}}/api/clientes
+Authorization: Bearer {{token}}
+
+### Cambia ID por una orden del otro técnico: 404 para técnico ajeno
+GET {{base}}/api/ordenes/2
+Authorization: Bearer {{token}}

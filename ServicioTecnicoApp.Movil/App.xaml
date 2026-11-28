@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Application xmlns="http://schemas.microsoft.com/dotnet/2021/maui" xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml" x:Class="ServicioTecnicoApp.Movil.App">
+ <Application.Resources><ResourceDictionary>
+  <Color x:Key="Primario">#123047</Color>
+  <Style TargetType="ContentPage"><Setter Property="BackgroundColor" Value="#F2F6F8" /></Style>
+  <Style TargetType="Label"><Setter Property="TextColor" Value="#123047" /><Setter Property="FontSize" Value="15" /></Style>
+  <Style TargetType="Entry"><Setter Property="TextColor" Value="#123047" /><Setter Property="PlaceholderColor" Value="#576A77" /><Setter Property="BackgroundColor" Value="White" /></Style>
+  <Style TargetType="Editor"><Setter Property="TextColor" Value="#123047" /><Setter Property="PlaceholderColor" Value="#576A77" /><Setter Property="BackgroundColor" Value="White" /></Style>
+  <Style TargetType="Picker"><Setter Property="TextColor" Value="#123047" /><Setter Property="TitleColor" Value="#576A77" /><Setter Property="BackgroundColor" Value="White" /></Style>
+  <Style TargetType="Button"><Setter Property="BackgroundColor" Value="#123047" /><Setter Property="TextColor" Value="White" /><Setter Property="CornerRadius" Value="12" /><Setter Property="MinimumHeightRequest" Value="48" /></Style>
+  <Style TargetType="Border"><Setter Property="BackgroundColor" Value="White" /><Setter Property="Stroke" Value="#DAE5EA" /><Setter Property="Padding" Value="14" /><Setter Property="StrokeShape" Value="RoundRectangle 14" /></Style>
+ </ResourceDictionary></Application.Resources>
+</Application>

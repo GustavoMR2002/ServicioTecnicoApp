@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="ServicioTecnicoApp.Dominio/ServicioTecnicoApp.Dominio.csproj" />
+  <Project Path="ServicioTecnicoApp.Api/ServicioTecnicoApp.Api.csproj" />
+  <Project Path="ServicioTecnicoApp.Movil/ServicioTecnicoApp.Movil.csproj" />
+</Solution>

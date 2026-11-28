@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui" xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+ xmlns:vm="clr-namespace:ServicioTecnicoApp.Movil.ViewModels" xmlns:d="clr-namespace:ServicioTecnicoApp.Dominio;assembly=ServicioTecnicoApp.Dominio"
+ x:Class="ServicioTecnicoApp.Movil.Pages.OrdenesPage" x:Name="Pagina" x:DataType="vm:OrdenesViewModel" Title="Órdenes de servicio">
+<ScrollView><VerticalStackLayout Padding="20" Spacing="12">
+<Label Text="{Binding Saludo}" FontSize="24" FontAttributes="Bold" />
+<Label Text="{Binding Fecha}" />
+<Border><Label Text="{Binding Resumen}" FontAttributes="Bold" /></Border>
+<ActivityIndicator IsRunning="{Binding Ocupado}" IsVisible="{Binding Ocupado}" Color="#168573" />
+<Label Text="{Binding Mensaje}" IsVisible="{Binding HayMensaje}" TextColor="#9E3E1C" /><Button Text="Actualizar / Reintentar" Command="{Binding CargarCommand}" IsEnabled="{Binding Libre}" />
+<VerticalStackLayout Spacing="8" IsVisible="{Binding EsAdministrador}" IsEnabled="{Binding Libre}">
+<Button Text="Nueva orden" Command="{Binding NuevaCommand}" />
+<Grid ColumnDefinitions="*,*" ColumnSpacing="8"><Button Text="Clientes" Command="{Binding ClientesCommand}" /><Button Grid.Column="1" Text="Equipos" Command="{Binding EquiposCommand}" /></Grid>
+</VerticalStackLayout>
+<SearchBar Text="{Binding Busqueda}" Placeholder="Buscar cliente, equipo o número" TextColor="#123047" />
+<Picker Title="Estado" ItemsSource="{Binding Filtros}" SelectedItem="{Binding Filtro}" />
+<Label Text="No hay órdenes que coincidan. Puedes actualizar o cambiar el filtro." IsVisible="{Binding ListaVacia}" />
+<VerticalStackLayout Spacing="10" BindableLayout.ItemsSource="{Binding Ordenes}" IsEnabled="{Binding Libre}">
+<BindableLayout.ItemTemplate><DataTemplate x:DataType="d:OrdenDto"><Border><VerticalStackLayout Spacing="6">
+<Label Text="{Binding Titulo}" FontAttributes="Bold" /><Label Text="{Binding Cliente}" />
+<Label Text="{Binding EstadoTexto}" TextColor="#168573" /><Label Text="{Binding Tecnico}" FontSize="12" />
+<Button Text="Ver detalle" Command="{Binding BindingContext.AbrirCommand, Source={x:Reference Pagina}, x:DataType={x:Null}}" CommandParameter="{Binding .}" />
+</VerticalStackLayout></Border></DataTemplate></BindableLayout.ItemTemplate></VerticalStackLayout>
+<Button Text="Cerrar sesión" Command="{Binding SalirCommand}" IsEnabled="{Binding Libre}" BackgroundColor="#526979" />
+</VerticalStackLayout></ScrollView></ContentPage>

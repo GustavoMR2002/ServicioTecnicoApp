@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui" xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+ xmlns:vm="clr-namespace:ServicioTecnicoApp.Movil.ViewModels" xmlns:d="clr-namespace:ServicioTecnicoApp.Dominio;assembly=ServicioTecnicoApp.Dominio"
+ x:Class="ServicioTecnicoApp.Movil.Pages.LoginPage" x:Name="Pagina" x:DataType="vm:LoginViewModel" Title="Servicio Técnico App">
+<ScrollView><VerticalStackLayout Padding="20" Spacing="12">
+<Image Source="marca.png" HeightRequest="90" />
+<Label Text="Servicio Técnico App" FontSize="28" FontAttributes="Bold" HorizontalTextAlignment="Center" />
+<Label Text="El trabajo del taller, en un solo lugar." HorizontalTextAlignment="Center" />
+<Entry Text="{Binding Usuario}" Placeholder="Usuario" MaxLength="60" IsEnabled="{Binding Libre}" />
+<Entry Text="{Binding Clave}" Placeholder="Contraseña" IsPassword="True" MaxLength="72" IsEnabled="{Binding Libre}" />
+<Button Text="Iniciar sesión" Command="{Binding EntrarCommand}" />
+<ActivityIndicator IsRunning="{Binding Ocupado}" IsVisible="{Binding Ocupado}" Color="#168573" />
+<Label Text="{Binding Mensaje}" IsVisible="{Binding HayMensaje}" TextColor="#9E3E1C" /><Label Text="Servidor" FontAttributes="Bold" />
+<Entry Text="{Binding Servidor}" Keyboard="Url" Placeholder="https://tu-api.onrender.com/" IsEnabled="{Binding Libre}" />
+<Label Text="Usa la dirección que te proporcione el administrador del taller." FontSize="12" />
+</VerticalStackLayout></ScrollView></ContentPage>

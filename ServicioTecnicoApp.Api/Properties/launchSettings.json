@@ -1,0 +1,1 @@
+{"profiles":{"http":{"commandName":"Project","launchBrowser":true,"launchUrl":"api/salud","applicationUrl":"http://localhost:5199","environmentVariables":{"ASPNETCORE_ENVIRONMENT":"Development"}}}}

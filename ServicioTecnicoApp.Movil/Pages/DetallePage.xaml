@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui" xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+ xmlns:vm="clr-namespace:ServicioTecnicoApp.Movil.ViewModels" xmlns:d="clr-namespace:ServicioTecnicoApp.Dominio;assembly=ServicioTecnicoApp.Dominio"
+ x:Class="ServicioTecnicoApp.Movil.Pages.DetallePage" x:Name="Pagina" x:DataType="vm:DetalleViewModel" Title="Detalle de orden">
+<ScrollView><VerticalStackLayout Padding="20" Spacing="12">
+<Label Text="{Binding Titulo}" FontSize="25" FontAttributes="Bold" />
+<ActivityIndicator IsRunning="{Binding Ocupado}" IsVisible="{Binding Ocupado}" Color="#168573" />
+<Label Text="{Binding Mensaje}" IsVisible="{Binding HayMensaje}" TextColor="#9E3E1C" /><Button Text="Actualizar / Reintentar carga" Command="{Binding CargarCommand}" IsEnabled="{Binding Libre}" />
+<VerticalStackLayout IsVisible="{Binding Existe}" Spacing="6">
+<Label Text="{Binding Orden.Equipo}" FontAttributes="Bold" /><Label Text="{Binding Orden.Cliente}" />
+<Label Text="{Binding Orden.Tecnico, StringFormat='Técnico: {0}'}" />
+<Label Text="{Binding Orden.EstadoTexto}" TextColor="#168573" />
+<Label Text="{Binding Orden.FechaTexto, StringFormat='Actualizada: {0}'}" FontSize="12" />
+</VerticalStackLayout>
+<VerticalStackLayout IsVisible="{Binding EsAdministrador}" Spacing="8">
+<Picker Title="Equipo" ItemsSource="{Binding Equipos}" ItemDisplayBinding="{Binding Descripcion, x:DataType=d:EquipoDto}" SelectedItem="{Binding Equipo}" IsEnabled="{Binding PuedeEditar}" />
+<Picker Title="Técnico" ItemsSource="{Binding Tecnicos}" ItemDisplayBinding="{Binding Nombre, x:DataType=d:UsuarioDto}" SelectedItem="{Binding Tecnico}" IsEnabled="{Binding PuedeEditar}" />
+</VerticalStackLayout>
+<Label Text="Falla reportada (mínimo 10 caracteres)" FontAttributes="Bold" />
+<Editor Text="{Binding Falla}" AutoSize="TextChanges" MinimumHeightRequest="80" MaxLength="1000" IsEnabled="{Binding PuedeEditar}" />
+<Button Text="Guardar datos de la orden" Command="{Binding GuardarCommand}" IsVisible="{Binding EsAdministrador}" />
+<VerticalStackLayout IsVisible="{Binding Existe}" Spacing="10">
+<Button Text="Iniciar reparación" Command="{Binding IniciarCommand}" />
+<Label Text="Diagnóstico" FontAttributes="Bold" /><Editor Text="{Binding Diagnostico}" AutoSize="TextChanges" MinimumHeightRequest="80" MaxLength="1000" IsEnabled="{Binding PuedeDiagnosticar}" />
+<Label Text="Solución" FontAttributes="Bold" /><Editor Text="{Binding Solucion}" AutoSize="TextChanges" MinimumHeightRequest="80" MaxLength="1000" IsEnabled="{Binding PuedeDiagnosticar}" />
+<Label Text="Para finalizar, diagnóstico y solución requieren al menos 10 caracteres cada uno." FontSize="12" />
+<Button Text="Guardar avance" Command="{Binding GuardarAvanceCommand}" /><Button Text="Finalizar reparación" Command="{Binding FinalizarCommand}" />
+<Label Text="Motivo de cancelación" FontAttributes="Bold" />
+<Editor Text="{Binding Motivo}" MaxLength="1000" AutoSize="TextChanges" MinimumHeightRequest="70" IsEnabled="{Binding PuedeAvanzar}" IsVisible="{Binding EsAdministrador}" />
+<Label Text="{Binding Orden.MotivoCancelacion}" />
+<Button Text="Cancelar orden" Command="{Binding CancelarCommand}" IsVisible="{Binding EsAdministrador}" BackgroundColor="#9E3E1C" />
+<Button Text="Eliminar orden pendiente" Command="{Binding EliminarCommand}" IsVisible="{Binding EsAdministrador}" BackgroundColor="#9E3E1C" />
+</VerticalStackLayout>
+</VerticalStackLayout></ScrollView></ContentPage>

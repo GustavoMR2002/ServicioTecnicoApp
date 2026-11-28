@@ -1,0 +1,14 @@
+SERVICIO TÉCNICO APP - PRIMERA VERSIÓN
+
+1. Extrae toda esta carpeta en una ubicación nueva. No reemplaces Última Milla.
+2. Abre ServicioTecnicoApp.slnx con Visual Studio 2026.
+3. Espera a que se restauren los paquetes NuGet.
+4. Consulta docs/INICIO.md antes de ejecutar: la API necesita una base PostgreSQL y tus secretos locales.
+5. Sigue docs/GITHUB_Y_NUBE.md para subir tu copia con GitHub Desktop y desplegar después.
+
+La solución contiene Movil, Api y Dominio (contratos y reglas compartidos).
+No tiene contraseñas preconfiguradas ni una URL de nube de otra persona.
+Las cuentas admin, tecnico1 y tecnico2 se crean durante la inicialización con las claves que tú elijas.
+
+Verificación: API y Android compilan; 42 respuestas HTTP comprobadas con PostgreSQL.
+Falta probar la interfaz en tu teléfono y Windows y configurar los servicios en tus cuentas.

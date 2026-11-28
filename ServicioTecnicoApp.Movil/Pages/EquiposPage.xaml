@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui" xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+ xmlns:vm="clr-namespace:ServicioTecnicoApp.Movil.ViewModels" xmlns:d="clr-namespace:ServicioTecnicoApp.Dominio;assembly=ServicioTecnicoApp.Dominio"
+ x:Class="ServicioTecnicoApp.Movil.Pages.EquiposPage" x:Name="Pagina" x:DataType="vm:EquiposViewModel" Title="Equipos">
+<ScrollView><VerticalStackLayout Padding="20" Spacing="12">
+<Label Text="{Binding TituloFormulario}" FontSize="22" FontAttributes="Bold" />
+<Picker Title="Cliente propietario" ItemsSource="{Binding Clientes}" ItemDisplayBinding="{Binding Nombre, x:DataType=d:ClienteDto}" SelectedItem="{Binding Cliente}" IsEnabled="{Binding Libre}" />
+<Entry Text="{Binding Tipo}" Placeholder="Tipo: laptop, celular..." MaxLength="100" IsEnabled="{Binding Libre}" />
+<Entry Text="{Binding Marca}" Placeholder="Marca" MaxLength="100" IsEnabled="{Binding Libre}" />
+<Entry Text="{Binding Modelo}" Placeholder="Modelo" MaxLength="100" IsEnabled="{Binding Libre}" />
+<Entry Text="{Binding Serie}" Placeholder="Número de serie (opcional)" MaxLength="100" IsEnabled="{Binding Libre}" />
+<Button Text="Guardar equipo" Command="{Binding GuardarCommand}" /><Button Text="Limpiar / Nuevo" Command="{Binding NuevoCommand}" IsEnabled="{Binding Libre}" />
+<ActivityIndicator IsRunning="{Binding Ocupado}" IsVisible="{Binding Ocupado}" Color="#168573" />
+<Label Text="{Binding Mensaje}" IsVisible="{Binding HayMensaje}" TextColor="#9E3E1C" /><Button Text="Actualizar / Reintentar" Command="{Binding CargarCommand}" IsEnabled="{Binding Libre}" />
+<Label Text="Todavía no hay equipos. Registra un cliente y agrega su equipo." IsVisible="{Binding ListaVacia}" />
+<VerticalStackLayout Spacing="10" BindableLayout.ItemsSource="{Binding Equipos}" IsEnabled="{Binding Libre}"><BindableLayout.ItemTemplate>
+<DataTemplate x:DataType="d:EquipoDto"><Border><VerticalStackLayout Spacing="6"><Label Text="{Binding Descripcion}" FontAttributes="Bold" /><Label Text="{Binding Serie}" />
+<Button Text="Editar" Command="{Binding BindingContext.EditarCommand, Source={x:Reference Pagina}, x:DataType={x:Null}}" CommandParameter="{Binding .}" />
+<Button Text="Eliminar" Command="{Binding BindingContext.EliminarCommand, Source={x:Reference Pagina}, x:DataType={x:Null}}" CommandParameter="{Binding .}" BackgroundColor="#9E3E1C" />
+</VerticalStackLayout></Border></DataTemplate></BindableLayout.ItemTemplate></VerticalStackLayout>
+</VerticalStackLayout></ScrollView></ContentPage>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui" xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+ xmlns:vm="clr-namespace:ServicioTecnicoApp.Movil.ViewModels" xmlns:d="clr-namespace:ServicioTecnicoApp.Dominio;assembly=ServicioTecnicoApp.Dominio"
+ x:Class="ServicioTecnicoApp.Movil.Pages.ClientesPage" x:Name="Pagina" x:DataType="vm:ClientesViewModel" Title="Clientes">
+<ScrollView><VerticalStackLayout Padding="20" Spacing="12">
+<Label Text="{Binding TituloFormulario}" FontSize="22" FontAttributes="Bold" />
+<Entry Text="{Binding Nombre}" Placeholder="Nombre (mínimo 3 caracteres)" MaxLength="100" IsEnabled="{Binding Libre}" />
+<Entry Text="{Binding Telefono}" Placeholder="Teléfono (10 a 15 dígitos)" Keyboard="Telephone" MaxLength="15" IsEnabled="{Binding Libre}" />
+<Button Text="Guardar cliente" Command="{Binding GuardarCommand}" /><Button Text="Limpiar / Nuevo" Command="{Binding NuevoCommand}" IsEnabled="{Binding Libre}" />
+<ActivityIndicator IsRunning="{Binding Ocupado}" IsVisible="{Binding Ocupado}" Color="#168573" />
+<Label Text="{Binding Mensaje}" IsVisible="{Binding HayMensaje}" TextColor="#9E3E1C" /><Button Text="Actualizar / Reintentar" Command="{Binding CargarCommand}" IsEnabled="{Binding Libre}" />
+<Label Text="Todavía no hay clientes. Registra el primero arriba." IsVisible="{Binding ListaVacia}" />
+<VerticalStackLayout Spacing="10" BindableLayout.ItemsSource="{Binding Clientes}" IsEnabled="{Binding Libre}"><BindableLayout.ItemTemplate>
+<DataTemplate x:DataType="d:ClienteDto"><Border><VerticalStackLayout Spacing="6"><Label Text="{Binding Nombre}" FontAttributes="Bold" /><Label Text="{Binding Telefono}" />
+<Button Text="Editar" Command="{Binding BindingContext.EditarCommand, Source={x:Reference Pagina}, x:DataType={x:Null}}" CommandParameter="{Binding .}" />
+<Button Text="Eliminar" Command="{Binding BindingContext.EliminarCommand, Source={x:Reference Pagina}, x:DataType={x:Null}}" CommandParameter="{Binding .}" BackgroundColor="#9E3E1C" />
+</VerticalStackLayout></Border></DataTemplate></BindableLayout.ItemTemplate></VerticalStackLayout>
+</VerticalStackLayout></ScrollView></ContentPage>
