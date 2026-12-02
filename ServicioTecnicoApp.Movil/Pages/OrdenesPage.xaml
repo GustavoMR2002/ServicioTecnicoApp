@@ -5,12 +5,16 @@
     <ScrollView>
         <VerticalStackLayout Padding="20" Spacing="14">
 
-            <!-- Encabezado -->
-            <Border BackgroundColor="#123047" Stroke="Transparent" Padding="20">
-                <VerticalStackLayout Spacing="4">
-                    <Label Text="{Binding Saludo}" FontSize="24" FontAttributes="Bold" TextColor="White" />
-                    <Label Text="{Binding Fecha}" FontSize="14" TextColor="#B9CAD6" />
-                </VerticalStackLayout>
+            <!-- Encabezado marino con línea lima, como el logo -->
+            <Border BackgroundColor="{StaticResource Primario}" Stroke="Transparent" Padding="20">
+                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                    <VerticalStackLayout Spacing="6">
+                        <Label Text="{Binding Saludo}" FontSize="24" FontAttributes="Bold" TextColor="White" />
+                        <Label Text="{Binding Fecha}" FontSize="14" TextColor="{StaticResource TextoClaro}" />
+                        <BoxView WidthRequest="56" HeightRequest="4" CornerRadius="2" Color="{StaticResource Lima}" HorizontalOptions="Start" Margin="0,6,0,0" />
+                    </VerticalStackLayout>
+                    <Button Grid.Column="1" Text="Salir" Command="{Binding SalirCommand}" IsEnabled="{Binding Libre}" VerticalOptions="Start" BackgroundColor="Transparent" TextColor="White" BorderColor="White" BorderWidth="1" CornerRadius="18" HeightRequest="36" MinimumHeightRequest="36" MinimumWidthRequest="0" Padding="16,0" FontSize="13" />
+                </Grid>
             </Border>
 
             <!-- Resumen -->
@@ -21,16 +25,16 @@
                 </VerticalStackLayout>
             </Border>
 
-            <ActivityIndicator IsRunning="{Binding Ocupado}" IsVisible="{Binding Ocupado}" Color="#168573" />
+            <ActivityIndicator IsRunning="{Binding Ocupado}" IsVisible="{Binding Ocupado}" Color="{StaticResource Menta}" />
             <Label Text="{Binding Mensaje}" IsVisible="{Binding HayMensaje}" StyleClass="Error" />
             <Button Text="Actualizar / Reintentar" Command="{Binding CargarCommand}" IsEnabled="{Binding Libre}" StyleClass="Secundario" />
 
             <!-- Acciones de administrador -->
             <VerticalStackLayout Spacing="8" IsVisible="{Binding EsAdministrador}" IsEnabled="{Binding Libre}">
-                <Button Text="Nueva orden" Command="{Binding NuevaCommand}" StyleClass="Acento" />
+                <Button Text="Nueva orden" Command="{Binding NuevaCommand}" />
                 <Grid ColumnDefinitions="*,*" ColumnSpacing="8">
-                    <Button Text="Clientes" Command="{Binding ClientesCommand}" />
-                    <Button Grid.Column="1" Text="Equipos" Command="{Binding EquiposCommand}" />
+                    <Button Text="Clientes" Command="{Binding ClientesCommand}" StyleClass="Marino" />
+                    <Button Grid.Column="1" Text="Equipos" Command="{Binding EquiposCommand}" StyleClass="Marino" />
                 </Grid>
             </VerticalStackLayout>
 
@@ -53,8 +57,8 @@
                             <VerticalStackLayout Spacing="8">
                                 <Label Text="{Binding Titulo}" FontAttributes="Bold" FontSize="17" />
                                 <Label Text="{Binding Cliente}" />
-                                <Border BackgroundColor="#E3F4F1" Stroke="Transparent" StrokeShape="RoundRectangle 20" Padding="12,4" HorizontalOptions="Start">
-                                    <Label Text="{Binding EstadoTexto}" TextColor="#168573" FontAttributes="Bold" FontSize="13" />
+                                <Border BackgroundColor="{StaticResource LimaClaro}" Stroke="Transparent" StrokeShape="RoundRectangle 20" Padding="12,4" HorizontalOptions="Start">
+                                    <Label Text="{Binding EstadoTexto}" TextColor="{StaticResource LimaOscuro}" FontAttributes="Bold" FontSize="13" />
                                 </Border>
                                 <Label Text="{Binding Tecnico}" StyleClass="Nota" />
                                 <Button Text="Ver detalle" Command="{Binding BindingContext.AbrirCommand, Source={x:Reference Pagina}, x:DataType={x:Null}}" CommandParameter="{Binding .}" StyleClass="Secundario" Margin="0,4,0,0" />
@@ -64,7 +68,6 @@
                 </BindableLayout.ItemTemplate>
             </VerticalStackLayout>
 
-            <Button Text="Cerrar sesión" Command="{Binding SalirCommand}" IsEnabled="{Binding Libre}" StyleClass="Salir" Margin="0,8,0,0" />
         </VerticalStackLayout>
     </ScrollView>
 </ContentPage>

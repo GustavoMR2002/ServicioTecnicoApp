@@ -16,7 +16,7 @@
                 <VerticalStackLayout Spacing="12">
                     <Label Text="Iniciar sesión" StyleClass="Seccion" />
                     <Entry Text="{Binding Usuario}" Placeholder="Usuario" MaxLength="60" IsEnabled="{Binding Libre}" BackgroundColor="{StaticResource CampoFondo}" />
-                    <Entry Text="{Binding Clave}" Placeholder="Contraseña" IsPassword="True" MaxLength="72" IsEnabled="{Binding Libre}" BackgroundColor="{StaticResource CampoFondo}" />
+                    <Entry Text="{Binding Clave}" Placeholder="Contraseña" IsPassword="True" MaxLength="72" IsEnabled="{Binding Libre}" BackgroundColor="{StaticResource CampoFondo}" ReturnType="Go" ReturnCommand="{Binding EntrarCommand}" />
                     <Button Text="Iniciar sesión" Command="{Binding EntrarCommand}" Margin="0,4,0,0" />
                     <ActivityIndicator IsRunning="{Binding Ocupado}" IsVisible="{Binding Ocupado}" Color="{StaticResource Menta}" />
                     <Label Text="{Binding Mensaje}" IsVisible="{Binding HayMensaje}" StyleClass="Error" HorizontalTextAlignment="Center" />
@@ -26,7 +26,7 @@
             <Border Padding="16">
                 <VerticalStackLayout Spacing="8">
                     <Label Text="Servidor" StyleClass="Seccion" />
-                    <Entry Text="{Binding Servidor}" Keyboard="Url" Placeholder="https://tu-api.onrender.com/" IsEnabled="{Binding Libre}" BackgroundColor="{StaticResource CampoFondo}" />
+                    <Entry Text="{Binding Servidor}" Keyboard="Url" Placeholder="https://tu-api.onrender.com/" IsEnabled="{Binding Libre}" BackgroundColor="{StaticResource CampoFondo}" ReturnType="Go" ReturnCommand="{Binding EntrarCommand}" />
                     <Label Text="Usa la dirección que te proporcione el administrador del taller." StyleClass="Nota" />
                 </VerticalStackLayout>
             </Border>
