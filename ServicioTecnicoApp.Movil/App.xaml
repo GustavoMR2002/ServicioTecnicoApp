@@ -1,13 +1,122 @@
 <?xml version="1.0" encoding="utf-8" ?>
-<Application xmlns="http://schemas.microsoft.com/dotnet/2021/maui" xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml" x:Class="ServicioTecnicoApp.Movil.App">
- <Application.Resources><ResourceDictionary>
-  <Color x:Key="Primario">#123047</Color>
-  <Style TargetType="ContentPage"><Setter Property="BackgroundColor" Value="#F2F6F8" /></Style>
-  <Style TargetType="Label"><Setter Property="TextColor" Value="#123047" /><Setter Property="FontSize" Value="15" /></Style>
-  <Style TargetType="Entry"><Setter Property="TextColor" Value="#123047" /><Setter Property="PlaceholderColor" Value="#576A77" /><Setter Property="BackgroundColor" Value="White" /></Style>
-  <Style TargetType="Editor"><Setter Property="TextColor" Value="#123047" /><Setter Property="PlaceholderColor" Value="#576A77" /><Setter Property="BackgroundColor" Value="White" /></Style>
-  <Style TargetType="Picker"><Setter Property="TextColor" Value="#123047" /><Setter Property="TitleColor" Value="#576A77" /><Setter Property="BackgroundColor" Value="White" /></Style>
-  <Style TargetType="Button"><Setter Property="BackgroundColor" Value="#123047" /><Setter Property="TextColor" Value="White" /><Setter Property="CornerRadius" Value="12" /><Setter Property="MinimumHeightRequest" Value="48" /></Style>
-  <Style TargetType="Border"><Setter Property="BackgroundColor" Value="White" /><Setter Property="Stroke" Value="#DAE5EA" /><Setter Property="Padding" Value="14" /><Setter Property="StrokeShape" Value="RoundRectangle 14" /></Style>
- </ResourceDictionary></Application.Resources>
+<Application xmlns="http://schemas.microsoft.com/dotnet/2021/maui" xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml" x:Class="ServicioTecnicoApp.Movil.App" UserAppTheme="Light">
+    <Application.Resources>
+        <ResourceDictionary>
+
+            <!-- Paleta tomada del logo: marino #112F46, menta #28CFB8, lima #99F618 -->
+            <Color x:Key="Primario">#112F46</Color>
+            <Color x:Key="Acento">#0E8F7E</Color>
+            <Color x:Key="Menta">#28CFB8</Color>
+            <Color x:Key="Lima">#99F618</Color>
+            <Color x:Key="LimaClaro">#EAFBD0</Color>
+            <Color x:Key="LimaOscuro">#3F6B00</Color>
+            <Color x:Key="Fondo">#F3F8F8</Color>
+            <Color x:Key="CampoFondo">#EDF4F4</Color>
+            <Color x:Key="TextoSuave">#5A6E7B</Color>
+            <Color x:Key="TextoClaro">#A9C4D3</Color>
+            <Color x:Key="Borde">#D9E6E6</Color>
+            <Color x:Key="Peligro">#B3412A</Color>
+
+            <!-- Barra superior (título de cada pantalla) -->
+            <Style TargetType="NavigationPage">
+                <Setter Property="BarBackgroundColor" Value="{StaticResource Primario}" />
+                <Setter Property="BarTextColor" Value="White" />
+            </Style>
+
+            <!-- Base -->
+            <Style TargetType="ContentPage" ApplyToDerivedTypes="True">
+                <Setter Property="BackgroundColor" Value="{StaticResource Fondo}" />
+            </Style>
+            <Style TargetType="Label">
+                <Setter Property="TextColor" Value="{StaticResource Primario}" />
+                <Setter Property="FontSize" Value="15" />
+            </Style>
+            <Style TargetType="Entry">
+                <Setter Property="TextColor" Value="{StaticResource Primario}" />
+                <Setter Property="PlaceholderColor" Value="{StaticResource TextoSuave}" />
+                <Setter Property="BackgroundColor" Value="White" />
+                <Setter Property="FontSize" Value="15" />
+            </Style>
+            <Style TargetType="Editor">
+                <Setter Property="TextColor" Value="{StaticResource Primario}" />
+                <Setter Property="PlaceholderColor" Value="{StaticResource TextoSuave}" />
+                <Setter Property="BackgroundColor" Value="White" />
+            </Style>
+            <Style TargetType="Picker">
+                <Setter Property="TextColor" Value="{StaticResource Primario}" />
+                <Setter Property="TitleColor" Value="{StaticResource TextoSuave}" />
+                <Setter Property="BackgroundColor" Value="White" />
+            </Style>
+            <Style TargetType="SearchBar">
+                <Setter Property="BackgroundColor" Value="White" />
+                <Setter Property="TextColor" Value="{StaticResource Primario}" />
+                <Setter Property="PlaceholderColor" Value="{StaticResource TextoSuave}" />
+            </Style>
+            <Style TargetType="Button">
+                <Setter Property="BackgroundColor" Value="{StaticResource Acento}" />
+                <Setter Property="TextColor" Value="White" />
+                <Setter Property="FontAttributes" Value="Bold" />
+                <Setter Property="CornerRadius" Value="10" />
+                <Setter Property="MinimumHeightRequest" Value="48" />
+            </Style>
+            <Style TargetType="Border">
+                <Setter Property="BackgroundColor" Value="White" />
+                <Setter Property="Stroke" Value="{StaticResource Borde}" />
+                <Setter Property="Padding" Value="14" />
+                <Setter Property="StrokeShape" Value="RoundRectangle 14" />
+            </Style>
+
+            <!-- Etiquetas: StyleClass="Titulo", "Subtitulo", "Seccion", "Nota", "Error" -->
+            <Style TargetType="Label" Class="Titulo">
+                <Setter Property="FontSize" Value="24" />
+                <Setter Property="FontAttributes" Value="Bold" />
+            </Style>
+            <Style TargetType="Label" Class="Subtitulo">
+                <Setter Property="FontSize" Value="14" />
+                <Setter Property="TextColor" Value="{StaticResource TextoSuave}" />
+            </Style>
+            <Style TargetType="Label" Class="Seccion">
+                <Setter Property="FontSize" Value="12" />
+                <Setter Property="FontAttributes" Value="Bold" />
+                <Setter Property="TextColor" Value="{StaticResource TextoSuave}" />
+                <Setter Property="TextTransform" Value="Uppercase" />
+                <Setter Property="CharacterSpacing" Value="1" />
+            </Style>
+            <Style TargetType="Label" Class="Nota">
+                <Setter Property="FontSize" Value="12" />
+                <Setter Property="TextColor" Value="{StaticResource TextoSuave}" />
+            </Style>
+            <Style TargetType="Label" Class="Error">
+                <Setter Property="TextColor" Value="{StaticResource Peligro}" />
+                <Setter Property="FontSize" Value="14" />
+            </Style>
+
+            <!-- Botones: por defecto verde. StyleClass="Marino", "Secundario", "Salir" -->
+            <Style TargetType="Button" Class="Marino">
+                <Setter Property="BackgroundColor" Value="{StaticResource Primario}" />
+            </Style>
+            <Style TargetType="Button" Class="Secundario">
+                <Setter Property="BackgroundColor" Value="Transparent" />
+                <Setter Property="TextColor" Value="{StaticResource Primario}" />
+                <Setter Property="BorderColor" Value="#B7C9CC" />
+                <Setter Property="BorderWidth" Value="1" />
+            </Style>
+            <Style TargetType="Button" Class="Salir">
+                <Setter Property="BackgroundColor" Value="Transparent" />
+                <Setter Property="TextColor" Value="{StaticResource Peligro}" />
+                <Setter Property="BorderColor" Value="{StaticResource Peligro}" />
+                <Setter Property="BorderWidth" Value="1" />
+            </Style>
+
+            <!-- Tarjeta con sombra suave: StyleClass="Tarjeta" -->
+            <Style TargetType="Border" Class="Tarjeta">
+                <Setter Property="Shadow">
+                    <Setter.Value>
+                        <Shadow Brush="#112F46" Opacity="0.12" Radius="10" Offset="0,3" />
+                    </Setter.Value>
+                </Setter>
+            </Style>
+
+        </ResourceDictionary>
+    </Application.Resources>
 </Application>
