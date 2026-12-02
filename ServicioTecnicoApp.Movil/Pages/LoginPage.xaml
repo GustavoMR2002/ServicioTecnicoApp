@@ -1,16 +1,36 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui" xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
  xmlns:vm="clr-namespace:ServicioTecnicoApp.Movil.ViewModels" xmlns:d="clr-namespace:ServicioTecnicoApp.Dominio;assembly=ServicioTecnicoApp.Dominio"
- x:Class="ServicioTecnicoApp.Movil.Pages.LoginPage" x:Name="Pagina" x:DataType="vm:LoginViewModel" Title="Servicio Técnico App">
-<ScrollView><VerticalStackLayout Padding="20" Spacing="12">
-<Image Source="marca.png" HeightRequest="90" />
-<Label Text="Servicio Técnico App" FontSize="28" FontAttributes="Bold" HorizontalTextAlignment="Center" />
-<Label Text="El trabajo del taller, en un solo lugar." HorizontalTextAlignment="Center" />
-<Entry Text="{Binding Usuario}" Placeholder="Usuario" MaxLength="60" IsEnabled="{Binding Libre}" />
-<Entry Text="{Binding Clave}" Placeholder="Contraseña" IsPassword="True" MaxLength="72" IsEnabled="{Binding Libre}" />
-<Button Text="Iniciar sesión" Command="{Binding EntrarCommand}" />
-<ActivityIndicator IsRunning="{Binding Ocupado}" IsVisible="{Binding Ocupado}" Color="#168573" />
-<Label Text="{Binding Mensaje}" IsVisible="{Binding HayMensaje}" TextColor="#9E3E1C" /><Label Text="Servidor" FontAttributes="Bold" />
-<Entry Text="{Binding Servidor}" Keyboard="Url" Placeholder="https://tu-api.onrender.com/" IsEnabled="{Binding Libre}" />
-<Label Text="Usa la dirección que te proporcione el administrador del taller." FontSize="12" />
-</VerticalStackLayout></ScrollView></ContentPage>
+ x:Class="ServicioTecnicoApp.Movil.Pages.LoginPage" x:Name="Pagina" x:DataType="vm:LoginViewModel" Title="Servicio Técnico App" BackgroundColor="{StaticResource Fondo}">
+    <ScrollView>
+        <VerticalStackLayout Padding="24,32" Spacing="16" MaximumWidthRequest="480">
+
+            <Image Source="marca.png" HeightRequest="80" />
+            <VerticalStackLayout Spacing="6">
+                <Label Text="Servicio Técnico App" StyleClass="Titulo" FontSize="28" HorizontalTextAlignment="Center" />
+                <BoxView WidthRequest="48" HeightRequest="4" CornerRadius="2" Color="{StaticResource Lima}" HorizontalOptions="Center" />
+                <Label Text="El trabajo del taller, en un solo lugar." StyleClass="Subtitulo" HorizontalTextAlignment="Center" />
+            </VerticalStackLayout>
+
+            <Border StyleClass="Tarjeta" Padding="20" Margin="0,8,0,0">
+                <VerticalStackLayout Spacing="12">
+                    <Label Text="Iniciar sesión" StyleClass="Seccion" />
+                    <Entry Text="{Binding Usuario}" Placeholder="Usuario" MaxLength="60" IsEnabled="{Binding Libre}" BackgroundColor="{StaticResource CampoFondo}" />
+                    <Entry Text="{Binding Clave}" Placeholder="Contraseña" IsPassword="True" MaxLength="72" IsEnabled="{Binding Libre}" BackgroundColor="{StaticResource CampoFondo}" />
+                    <Button Text="Iniciar sesión" Command="{Binding EntrarCommand}" Margin="0,4,0,0" />
+                    <ActivityIndicator IsRunning="{Binding Ocupado}" IsVisible="{Binding Ocupado}" Color="{StaticResource Menta}" />
+                    <Label Text="{Binding Mensaje}" IsVisible="{Binding HayMensaje}" StyleClass="Error" HorizontalTextAlignment="Center" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Border Padding="16">
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="Servidor" StyleClass="Seccion" />
+                    <Entry Text="{Binding Servidor}" Keyboard="Url" Placeholder="https://tu-api.onrender.com/" IsEnabled="{Binding Libre}" BackgroundColor="{StaticResource CampoFondo}" />
+                    <Label Text="Usa la dirección que te proporcione el administrador del taller." StyleClass="Nota" />
+                </VerticalStackLayout>
+            </Border>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
