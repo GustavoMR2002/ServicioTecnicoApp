@@ -11,6 +11,7 @@ public static class ReglasOrden
     public static bool TextoValido(string? texto, int minimo = 3, int maximo = 1000)
         => !string.IsNullOrWhiteSpace(texto) && texto.Trim().Length >= minimo && texto.Trim().Length <= maximo;
 
+    // ValidarAvance
     public static string? ValidarAvance(EstadoOrden actual, AvanceSolicitud cambio, bool administrador)
     {
         if (!Enum.IsDefined(cambio.Estado)) return "Estado no válido.";

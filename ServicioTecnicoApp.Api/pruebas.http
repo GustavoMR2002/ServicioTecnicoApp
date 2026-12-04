@@ -1,26 +1,30 @@
-@base = http://localhost:5199
-@token = PEGA_TOKEN_DE_PRUEBA_SOLO_LOCALMENTE
+@base = https://servicio-tecnico-api-l902.onrender.com
+@ordenAjena = 2
 
-### Salud
+### 1. Comprobar que la API responde
 GET {{base}}/api/salud
 
-### Sin token: 401
+### 2. Pedir las órdenes sin identificarse
 GET {{base}}/api/ordenes
 
-### Login: introduce tu clave en esta petición local, no hagas commit de ella
+### 3. Iniciar sesión como técnico
+# @name login
 POST {{base}}/api/auth/login
 Content-Type: application/json
 
-{"usuario":"admin","clave":"TU_CLAVE_LOCAL"}
+{
+  "usuario": "tecnico1",
+  "clave": "user123456"
+}
 
-### Lista autenticada
+### 4. Consultar mis órdenes con mi token
 GET {{base}}/api/ordenes
-Authorization: Bearer {{token}}
+Authorization: Bearer {{login.response.body.$.token}}
 
-### Solo administrador; con técnico debe dar 403
+### 5. Intentar consultar una orden de otro técnico
+GET {{base}}/api/ordenes/{{ordenAjena}}
+Authorization: Bearer {{login.response.body.$.token}}
+
+### 6. Intentar entrar a clientes con rol de técnico
 GET {{base}}/api/clientes
-Authorization: Bearer {{token}}
-
-### Cambia ID por una orden del otro técnico: 404 para técnico ajeno
-GET {{base}}/api/ordenes/2
-Authorization: Bearer {{token}}
+Authorization: Bearer {{login.response.body.$.token}}

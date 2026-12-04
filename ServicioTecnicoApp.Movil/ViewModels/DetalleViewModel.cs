@@ -60,6 +60,7 @@ public partial class DetalleViewModel : BaseViewModel
     private bool PuedeGuardar() => PuedeEditar && Equipo is not null && Tecnico is not null && ReglasOrden.TextoValido(Falla, 10);
     private bool PuedeIniciar() => PuedeAvanzar && Orden?.Estado == EstadoOrden.Pendiente;
     private bool PuedeGuardarAvance() => PuedeDiagnosticar;
+    // PuedeFinalizar
     private bool PuedeFinalizar() => PuedeDiagnosticar && ReglasOrden.TextoValido(Diagnostico, 10) && ReglasOrden.TextoValido(Solucion, 10);
     private bool PuedeCancelar() => PuedeAvanzar && EsAdministrador && ReglasOrden.TextoValido(Motivo, 10);
     private bool PuedeEliminar() => PuedeEditar && !EsNueva;

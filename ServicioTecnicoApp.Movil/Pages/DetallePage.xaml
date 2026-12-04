@@ -56,6 +56,7 @@
                     <Editor Text="{Binding Solucion}" AutoSize="TextChanges" MinimumHeightRequest="80" MaxLength="1000" IsEnabled="{Binding PuedeDiagnosticar}" BackgroundColor="{StaticResource CampoFondo}" />
                     <Label Text="Para finalizar, diagnóstico y solución requieren al menos 10 caracteres cada uno." StyleClass="Nota" />
                     <Button Text="Guardar avance" Command="{Binding GuardarAvanceCommand}" StyleClass="Secundario" />
+                    <!-- Finalizar -->
                     <Button Text="Finalizar reparación" Command="{Binding FinalizarCommand}" />
                 </VerticalStackLayout>
             </Border>

@@ -50,6 +50,7 @@ public partial class OrdenesViewModel : BaseViewModel
         Resumen = $"Pendientes: {todas.Count(x => x.Estado == EstadoOrden.Pendiente)} · En reparación: {todas.Count(x => x.Estado == EstadoOrden.EnReparacion)}";
         Filtrar();
     });
+    //
     private void Filtrar()
     {
         var texto = Busqueda.Trim();

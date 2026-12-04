@@ -14,6 +14,7 @@ public partial class LoginViewModel : BaseViewModel
     private bool PuedeEntrar() => Libre && !string.IsNullOrWhiteSpace(Usuario) && !string.IsNullOrEmpty(Clave);
     protected override void ActualizarComandos() => EntrarCommand.NotifyCanExecuteChanged();
     [RelayCommand(CanExecute = nameof(PuedeEntrar))]
+    //
     private Task EntrarAsync() => EjecutarAsync(async () =>
     {
         Sesion.ConfigurarServidor(Servidor);
